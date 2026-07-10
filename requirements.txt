@@ -1,0 +1,5 @@
+flask
+google-genai
+python-dotenv
+# Windows ARM64에서 cryptography 최신 버전은 사전 빌드된 wheel이 없어 설치가 실패함 (46.0.3은 win_arm64 wheel 존재)
+cryptography==46.0.3

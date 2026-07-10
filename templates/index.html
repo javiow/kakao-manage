@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>채팅방 방장 도우미</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 16px; color: #222; }
+    .error { color: #b00020; background: #fdecea; padding: 12px; border-radius: 6px; margin-bottom: 16px; }
+    .result { background: #f7f7f7; padding: 16px; border-radius: 6px; }
+    .result pre { white-space: pre-wrap; word-break: break-word; font-family: inherit; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 16px; }
+    th, td { border: 1px solid #ddd; padding: 6px 8px; font-size: 13px; text-align: left; }
+    form p { margin: 10px 0; }
+    button { padding: 8px 20px; font-size: 15px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>💬 채팅방 방장 도우미</h1>
+  <p>카카오톡 대화 내보내기(.txt) 파일을 업로드하면 요약과 액션 아이템을 뽑아드립니다.</p>
+
+  {% if error %}
+    <div class="error">{{ error }}</div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data">
+    <p><input type="file" name="chat_file" accept=".txt" required></p>
+    <p><label><input type="checkbox" name="exclude_system" checked> 입장/퇴장 등 시스템 메시지 제외하고 분석</label></p>
+    <button type="submit">분석하기</button>
+  </form>
+
+  {% if result %}
+    <h2>미리보기</h2>
+    <p>총 {{ message_count }}개 메시지 중 {{ analyzed_count }}개를 분석에 사용했습니다.</p>
+    <table>
+      <tr><th>날짜</th><th>시간</th><th>발신자</th><th>메시지</th></tr>
+      {% for m in preview %}
+      <tr><td>{{ m.date }}</td><td>{{ m.time }}</td><td>{{ m.sender }}</td><td>{{ m.message }}</td></tr>
+      {% endfor %}
+    </table>
+
+    <h2>분석 결과</h2>
+    <div class="result"><pre>{{ result }}</pre></div>
+  {% endif %}
+</body>
+</html>
